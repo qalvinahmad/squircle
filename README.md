@@ -1,19 +1,45 @@
-# Squircle
-
-A modern, highly customizable **Squircle Avatar** and shape widget for Flutter with built-in status badges, smooth superellipse curves, gradients, and shadow effects.
+# Squircle Avatar
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/qalvinahmad/squircle/main/screenshots/preview.png" alt="Squircle Preview" width="120" />
+  <a href="https://pub.dev/packages/squircle_avatar"><img src="https://img.shields.io/pub/v/squircle_avatar.svg?label=pub.dev&logo=dart&style=for-the-badge&color=0175C2" alt="Pub Version" /></a>
+  <a href="https://pub.dev/packages/squircle_avatar/score"><img src="https://img.shields.io/pub/points/squircle_avatar?style=for-the-badge&color=2E8B57" alt="Pub Points" /></a>
+  <a href="https://pub.dev/packages/squircle_avatar"><img src="https://img.shields.io/pub/likes/squircle_avatar?style=for-the-badge&color=E91E63" alt="Pub Likes" /></a>
+  <a href="https://github.com/qalvinahmad/squircle/stargazers"><img src="https://img.shields.io/github/stars/qalvinahmad/squircle?style=for-the-badge&logo=github&color=24292e" alt="GitHub Stars" /></a>
+  <a href="https://opensource.org/licenses/MIT"><img src="https://img.shields.io/badge/License-MIT-purple.svg?style=for-the-badge" alt="MIT License" /></a>
 </p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Platforms-Android%20%7C%20iOS%20%7C%20Web%20%7C%20macOS%20%7C%20Windows%20%7C%20Linux-blue?style=flat-square" alt="Supported Platforms" />
+  <img src="https://img.shields.io/badge/Flutter-3.x%20%7C%20Null--Safe%20%7C%20WASM%20Ready-success?style=flat-square" alt="Flutter & WASM Ready" />
+</p>
+
+---
+
+<p align="center">
+  A modern, highly customizable <b>Squircle Avatar</b> and shape widget for Flutter with built-in status badges, smooth superellipse curves, initials formatting, image support, gradients, and shadow effects.
+</p>
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/qalvinahmad/squircle/main/screenshots/preview.png" alt="Squircle Avatar Preview" width="130" />
+</p>
+
+<p align="center">
+  <a href="https://pub.dev/packages/squircle_avatar"><b>Explore on Pub.dev</b></a> •
+  <a href="https://github.com/qalvinahmad/squircle"><b>GitHub Repository</b></a> •
+  <a href="https://github.com/qalvinahmad/squircle/issues"><b>Report Issue</b></a> •
+  <a href="https://pub.dev/documentation/squircle_avatar/latest/"><b>API Documentation</b></a>
+</p>
+
+---
 
 ## ✨ Features
 
-- 🟣 **Squircle Shape**: Continuous rectangle / superellipse smooth corner geometry.
-- 🔤 **Initials Fallback**: Automatic font scaling and formatting for user initials.
+- 🟣 **Squircle Shape**: Continuous rectangle / superellipse smooth corner geometry (inspired by iOS & modern design systems).
+- 🔤 **Initials Fallback**: Automatic font scaling and formatting for user initials (e.g., "A", "JD").
 - 🖼️ **Image Support**: Compatible with `NetworkImage`, `AssetImage`, `MemoryImage`, etc.
-- 🟢 **Status Indicator / Badge**: Built-in online/offline badge with customizable size, colors, borders, and positions.
+- 🟢 **Status Indicator / Badge**: Built-in online, offline, or custom status badge with configurable size, colors, borders, and positions.
 - 🎨 **Gradients & Shadows**: Rich styling options including borders, box shadows, and linear gradients.
-- 👆 **Interactive**: Tap (`onTap`) and long-press (`onLongPress`) gesture callbacks built-in.
+- 👆 **Interactivity**: Built-in `onTap` and `onLongPress` gesture handlers.
 - 📦 **SquircleContainer**: Reusable container widget with squircle clipping and decorations.
 
 ---
@@ -24,7 +50,7 @@ Add `squircle_avatar` to your `pubspec.yaml` dependencies:
 
 ```yaml
 dependencies:
-  squircle_avatar: ^1.0.0
+  squircle_avatar: ^1.0.1
 ```
 
 Or run:
@@ -41,7 +67,7 @@ import 'package:squircle_avatar/squircle_avatar.dart';
 
 ---
 
-## 🚀 Usage
+## 🚀 Usage Examples
 
 ### 1. Basic Squircle Avatar with Initials & Online Badge
 
@@ -63,14 +89,15 @@ SquircleAvatar(
 ```dart
 SquircleAvatar(
   size: 56,
-  image: NetworkImage('https://example.com/avatar.png'),
+  image: NetworkImage('https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150'),
   showBadge: true,
   badgeColor: Colors.green,
   badgeBorderColor: Colors.white,
+  badgeSize: 14,
 )
 ```
 
-### 3. Gradient Avatar
+### 3. Gradient Avatar with Box Shadow
 
 ```dart
 SquircleAvatar(
@@ -83,8 +110,8 @@ SquircleAvatar(
   ),
   boxShadow: [
     BoxShadow(
-      color: const Color(0xFF8B5CF6).withOpacity(0.3),
-      blurRadius: 8,
+      color: const Color(0xFF8B5CF6).withValues(alpha: 0.3),
+      blurRadius: 10,
       offset: const Offset(0, 4),
     ),
   ],
@@ -95,22 +122,29 @@ SquircleAvatar(
 
 ```dart
 SquircleContainer(
-  padding: const EdgeInsets.all(16),
-  color: Colors.white,
+  padding: const EdgeInsets.all(20),
+  gradient: const LinearGradient(
+    colors: [Color(0xFF8B5CF6), Color(0xFF6366F1)],
+    begin: Alignment.topLeft,
+    end: Alignment.bottomRight,
+  ),
   boxShadow: [
     BoxShadow(
-      color: Colors.black.withOpacity(0.06),
-      blurRadius: 10,
-      offset: const Offset(0, 4),
+      color: const Color(0xFF8B5CF6).withValues(alpha: 0.3),
+      blurRadius: 16,
+      offset: const Offset(0, 8),
     ),
   ],
-  child: const Text('Hello Squircle!'),
+  child: const Text(
+    'Premium Squircle Card',
+    style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
+  ),
 )
 ```
 
 ---
 
-## ⚙️ Properties
+## ⚙️ Properties Reference
 
 ### `SquircleAvatar`
 
@@ -131,10 +165,20 @@ SquircleContainer(
 | `badgeBorderColor`| `Color` | `Colors.white` | Border color around the badge. |
 | `badgeBorderWidth`| `double` | `2.0` | Border width around the badge. |
 | `badgeAlignment` | `Alignment` | `Alignment.topRight` | Position of the badge. |
+| `badgeOffset` | `Offset` | `Offset.zero` | Fine-tune offset for badge location. |
 | `onTap` | `VoidCallback?` | `null` | Tap event callback. |
+| `onLongPress` | `VoidCallback?` | `null` | Long press event callback. |
+
+---
+
+## 💖 Support & Contribute
+
+If you like this package, please consider giving it a 👍 **[Like on pub.dev](https://pub.dev/packages/squircle_avatar)** and a ⭐ **[Star on GitHub](https://github.com/qalvinahmad/squircle)**!
+
+Contributions, bug reports, and feature requests are welcome at [GitHub Issues](https://github.com/qalvinahmad/squircle/issues).
 
 ---
 
 ## 📄 License
 
-MIT License. See [LICENSE](LICENSE) for details.
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.

@@ -1,3 +1,8 @@
+## 1.0.1
+
+* Enhanced `README.md` with official pub.dev version, points, likes, platform badges, GitHub star links, and detailed usage examples.
+* Added direct links to pub.dev package and issue tracker.
+
 ## 1.0.0
 
 * Initial release of `squircle_avatar`.
