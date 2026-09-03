@@ -20,23 +20,23 @@ A modern, highly customizable **Squircle Avatar** and shape widget for Flutter w
 
 ## 📦 Installation
 
-Add `squircle` to your `pubspec.yaml` dependencies:
+Add `squircle_avatar` to your `pubspec.yaml` dependencies:
 
 ```yaml
 dependencies:
-  squircle: ^0.0.1
+  squircle_avatar: ^1.0.0
 ```
 
 Or run:
 
 ```bash
-flutter pub add squircle
+flutter pub add squircle_avatar
 ```
 
 Import it in your Dart code:
 
 ```dart
-import 'package:squircle/squircle.dart';
+import 'package:squircle_avatar/squircle_avatar.dart';
 ```
 
 ---

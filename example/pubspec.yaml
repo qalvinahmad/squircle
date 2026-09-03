@@ -10,7 +10,7 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-  squircle:
+  squircle_avatar:
     path: ../
 
 dev_dependencies:

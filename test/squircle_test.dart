@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:squircle/squircle.dart';
+import 'package:squircle_avatar/squircle_avatar.dart';
 
 void main() {
   testWidgets('SquircleAvatar renders with initials', (WidgetTester tester) async {

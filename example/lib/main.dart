@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:squircle/squircle.dart';
+import 'package:squircle_avatar/squircle_avatar.dart';
 
 void main() {
   runApp(const SquircleExampleApp());
