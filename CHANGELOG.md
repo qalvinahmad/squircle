@@ -5,6 +5,7 @@
 * Long initials stay on one line and scale down to fit, also with large system text.
 * Example: sizes, borders and custom badges. It needs Flutter 3.27 or later.
 * Rewrote the README and added screenshots of the example app.
+* Example: a playground with a live preview, controls and code to copy.
 
 ## 1.0.1
 

@@ -153,6 +153,11 @@ SquircleContainer(
 
 ## Example and tests
 
+The example app has a playground: change the options, watch the widget update and
+copy the matching code.
+
+![The playground with a live preview, controls and code](https://raw.githubusercontent.com/qalvinahmad/squircle/main/screenshots/playground.png)
+
 ```bash
 cd example && flutter run   # add a platform first: flutter create --platforms web .
 flutter test                # from the repository root
