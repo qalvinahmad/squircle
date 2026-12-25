@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'squircle_badge.dart';
 
 /// An avatar with a squircle (continuous rectangle) shape, optional image, initials, gradient, borders, shadow, and status badge.

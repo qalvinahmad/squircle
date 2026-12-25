@@ -7,7 +7,7 @@
 [![pub package](https://img.shields.io/pub/v/squircle_avatar.svg)](https://pub.dev/packages/squircle_avatar)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-Squircle avatar, badge and container widgets for Flutter. No dependencies besides Flutter itself.
+Squircle avatar, badge and container widgets for Flutter. The only dependency is Flutter's own `material_ui`.
 
 **[Try it in your browser](https://qalvinahmad.github.io/squircle/)**: change the options and copy the code.
 
@@ -33,7 +33,7 @@ flutter pub add squircle_avatar
 import 'package:squircle_avatar/squircle_avatar.dart';
 ```
 
-The package supports Flutter 3.3 and later. The snippets that use `withValues` need Flutter 3.27; on older versions use `withOpacity`.
+Needs Flutter 3.47 or later and an app that uses [`material_ui`](https://pub.dev/packages/material_ui). For older apps, use version 1.0.1.
 
 ## Usage
 

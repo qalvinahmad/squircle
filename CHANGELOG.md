@@ -1,9 +1,13 @@
-## Unreleased
+## 2.0.0
 
+Works on Flutter 3.50.
+
+* **Breaking:** uses `package:material_ui` instead of `package:flutter/material.dart`, which Flutter 3.47 deprecated. Needs Flutter 3.47 and Dart 3.13 or later.
+* To upgrade, [move your app to `material_ui`](https://docs.flutter.dev/release/breaking-changes/material-ui-and-cupertino-ui). In an app that has not moved, avatars do not see your theme: set `backgroundColor` yourself, or stay on 1.0.1.
 * Fixed an assertion failure when `SquircleAvatar` got both `backgroundColor` and `gradient`, or `SquircleContainer` got both `color` and `gradient`. The gradient is used.
 * `SquircleAvatar` now clips its `child` to the squircle.
 * Long initials stay on one line and scale down to fit, also with large system text.
-* Example: sizes, borders and custom badges. It needs Flutter 3.27 or later.
+* Example: sizes, borders and custom badges.
 * Rewrote the README and added screenshots of the example app.
 * Example: a playground with a live preview, controls and code to copy.
   It also runs online, see the README.

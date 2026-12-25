@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// A container with smooth squircle (continuous rectangle) borders and clipping.
 class SquircleContainer extends StatelessWidget {

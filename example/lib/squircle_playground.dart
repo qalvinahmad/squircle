@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:squircle_avatar/squircle_avatar.dart';
 
 import 'playground.dart';
@@ -18,7 +18,7 @@ class SquirclePlayground extends StatelessWidget {
   Widget build(BuildContext context) {
     return Playground(
       title: 'SquircleAvatar',
-      command: 'flutter pub add squircle_avatar',
+      command: 'flutter pub add squircle_avatar material_ui',
       controls: (_) => [
         const SliderControl('size', 'Size', 140, min: 40, max: 200, unit: 'px'),
         const SliderControl('radius', 'Radius', 70,
@@ -71,7 +71,7 @@ class SquirclePlayground extends StatelessWidget {
       ),
       code: squircleCode,
       app: (code) => """
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:squircle_avatar/squircle_avatar.dart';
 
 void main() => runApp(const MyApp());
