@@ -6,6 +6,7 @@
 * Example: sizes, borders and custom badges. It needs Flutter 3.27 or later.
 * Rewrote the README and added screenshots of the example app.
 * Example: a playground with a live preview, controls and code to copy.
+  It also runs online, see the README.
 
 ## 1.0.1
 

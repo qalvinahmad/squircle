@@ -8,6 +8,5 @@ The Playground tab changes a `SquircleAvatar` live and shows the code for it. Th
 
 ```bash
 cd example
-flutter create --platforms web .   # platform folders are not checked in
 flutter run -d chrome
 ```

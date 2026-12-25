@@ -9,6 +9,8 @@
 
 Squircle avatar, badge and container widgets for Flutter. No dependencies besides Flutter itself.
 
+**[Try it in your browser](https://qalvinahmad.github.io/squircle/)**: change the options and copy the code.
+
 <p align="center">
   <img src="https://raw.githubusercontent.com/qalvinahmad/squircle/main/screenshots/example.png" alt="Example app with avatars, badges and a container" width="360" />
 </p>
@@ -156,10 +158,10 @@ SquircleContainer(
 The example app has a playground: change the options, watch the widget update and
 copy the matching code.
 
-![The playground with a live preview, controls and code](https://raw.githubusercontent.com/qalvinahmad/squircle/main/screenshots/playground.png)
+[![The playground with a live preview, controls and code](https://raw.githubusercontent.com/qalvinahmad/squircle/main/screenshots/playground.png)](https://qalvinahmad.github.io/squircle/)
 
 ```bash
-cd example && flutter run   # add a platform first: flutter create --platforms web .
+cd example && flutter run -d chrome
 flutter test                # from the repository root
 ```
 

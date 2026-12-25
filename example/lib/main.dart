@@ -41,17 +41,21 @@ class _HomePageState extends State<HomePage> {
     return Scaffold(
       body:
           _page == 0 ? const SquirclePlayground() : const SquircleHomeScreen(),
-      bottomNavigationBar: NavigationBar(
-        height: 60,
-        selectedIndex: _page,
-        onDestinationSelected: (page) => setState(() => _page = page),
-        destinations: const [
-          NavigationDestination(icon: Icon(Icons.tune), label: 'Playground'),
-          NavigationDestination(
-            icon: Icon(Icons.grid_view),
-            label: 'Examples',
-          ),
-        ],
+      bottomNavigationBar: Theme(
+        data: ThemeData(brightness: Brightness.dark, fontFamily: 'Geist'),
+        child: NavigationBar(
+          backgroundColor: const Color(0xFF121212),
+          height: 60,
+          selectedIndex: _page,
+          onDestinationSelected: (page) => setState(() => _page = page),
+          destinations: const [
+            NavigationDestination(icon: Icon(Icons.tune), label: 'Playground'),
+            NavigationDestination(
+              icon: Icon(Icons.grid_view),
+              label: 'Examples',
+            ),
+          ],
+        ),
       ),
     );
   }
