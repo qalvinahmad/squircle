@@ -20,7 +20,7 @@ class SquircleContainer extends StatelessWidget {
   /// The color to fill the background of the squircle.
   final Color? color;
 
-  /// The gradient to use for the background.
+  /// The gradient to use for the background. Takes precedence over [color].
   final Gradient? gradient;
 
   /// The radius of the squircle corners.
@@ -71,7 +71,8 @@ class SquircleContainer extends StatelessWidget {
       alignment: alignment,
       clipBehavior: clipBehavior,
       decoration: ShapeDecoration(
-        color: color,
+        // ShapeDecoration does not accept a color and a gradient together.
+        color: gradient == null ? color : null,
         gradient: gradient,
         shadows: boxShadow,
         shape: ContinuousRectangleBorder(

@@ -1,75 +1,41 @@
-# Squircle Avatar
-
 <p align="center">
-  <a href="https://pub.dev/packages/squircle_avatar"><img src="https://img.shields.io/pub/v/squircle_avatar.svg?label=pub.dev&logo=dart&style=for-the-badge&color=0175C2" alt="Pub Version" /></a>
-  <a href="https://pub.dev/packages/squircle_avatar/score"><img src="https://img.shields.io/pub/points/squircle_avatar?style=for-the-badge&color=2E8B57" alt="Pub Points" /></a>
-  <a href="https://pub.dev/packages/squircle_avatar"><img src="https://img.shields.io/pub/likes/squircle_avatar?style=for-the-badge&color=E91E63" alt="Pub Likes" /></a>
-  <a href="https://github.com/qalvinahmad/squircle/stargazers"><img src="https://img.shields.io/github/stars/qalvinahmad/squircle?style=for-the-badge&logo=github&color=24292e" alt="GitHub Stars" /></a>
-  <a href="https://opensource.org/licenses/MIT"><img src="https://img.shields.io/badge/License-MIT-purple.svg?style=for-the-badge" alt="MIT License" /></a>
+  <img src="https://raw.githubusercontent.com/qalvinahmad/squircle/main/screenshots/logo.png" alt="squircle_avatar logo" width="96" />
 </p>
 
-<p align="center">
-  <img src="https://img.shields.io/badge/Platforms-Android%20%7C%20iOS%20%7C%20Web%20%7C%20macOS%20%7C%20Windows%20%7C%20Linux-blue?style=flat-square" alt="Supported Platforms" />
-  <img src="https://img.shields.io/badge/Flutter-3.x%20%7C%20Null--Safe%20%7C%20WASM%20Ready-success?style=flat-square" alt="Flutter & WASM Ready" />
-</p>
+# squircle_avatar
 
----
+[![pub package](https://img.shields.io/pub/v/squircle_avatar.svg)](https://pub.dev/packages/squircle_avatar)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-<p align="center">
-  A modern, highly customizable <b>Squircle Avatar</b> and shape widget for Flutter with built-in status badges, smooth superellipse curves, initials formatting, image support, gradients, and shadow effects.
-</p>
+Squircle avatar, badge and container widgets for Flutter. No dependencies besides Flutter itself.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/qalvinahmad/squircle/main/screenshots/preview.png" alt="Squircle Avatar Preview" width="130" />
+  <img src="https://raw.githubusercontent.com/qalvinahmad/squircle/main/screenshots/example.png" alt="Example app with avatars, badges and a container" width="360" />
 </p>
 
-<p align="center">
-  <a href="https://pub.dev/packages/squircle_avatar"><b>Explore on Pub.dev</b></a> •
-  <a href="https://github.com/qalvinahmad/squircle"><b>GitHub Repository</b></a> •
-  <a href="https://github.com/qalvinahmad/squircle/issues"><b>Report Issue</b></a> •
-  <a href="https://pub.dev/documentation/squircle_avatar/latest/"><b>API Documentation</b></a>
-</p>
+The package has three widgets:
 
----
+- `SquircleAvatar` shows an image, initials or any child, with an optional gradient, border, shadow, badge and tap callbacks.
+- `SquircleBadge` is the status dot. Give it a child to show a counter.
+- `SquircleContainer` is a container that paints and clips to the same shape.
 
-## ✨ Features
+The shape is Flutter's `ContinuousRectangleBorder`.
 
-- 🟣 **Squircle Shape**: Continuous rectangle / superellipse smooth corner geometry (inspired by iOS & modern design systems).
-- 🔤 **Initials Fallback**: Automatic font scaling and formatting for user initials (e.g., "A", "JD").
-- 🖼️ **Image Support**: Compatible with `NetworkImage`, `AssetImage`, `MemoryImage`, etc.
-- 🟢 **Status Indicator / Badge**: Built-in online, offline, or custom status badge with configurable size, colors, borders, and positions.
-- 🎨 **Gradients & Shadows**: Rich styling options including borders, box shadows, and linear gradients.
-- 👆 **Interactivity**: Built-in `onTap` and `onLongPress` gesture handlers.
-- 📦 **SquircleContainer**: Reusable container widget with squircle clipping and decorations.
-
----
-
-## 📦 Installation
-
-Add `squircle_avatar` to your `pubspec.yaml` dependencies:
-
-```yaml
-dependencies:
-  squircle_avatar: ^1.0.1
-```
-
-Or run:
+## Install
 
 ```bash
 flutter pub add squircle_avatar
 ```
 
-Import it in your Dart code:
-
 ```dart
 import 'package:squircle_avatar/squircle_avatar.dart';
 ```
 
----
+The package supports Flutter 3.3 and later. The snippets that use `withValues` need Flutter 3.27; on older versions use `withOpacity`.
 
-## 🚀 Usage Examples
+## Usage
 
-### 1. Basic Squircle Avatar with Initials & Online Badge
+### Initials with a badge
 
 ```dart
 SquircleAvatar(
@@ -77,27 +43,24 @@ SquircleAvatar(
   initials: 'A',
   backgroundColor: const Color(0xFF8B5CF6),
   showBadge: true,
-  badgeColor: const Color(0xFF4CAF50),
-  onTap: () {
-    print('Avatar tapped!');
-  },
+  onTap: () => debugPrint('Avatar tapped'),
 )
 ```
 
-### 2. Squircle Avatar with Image
+### Image
+
+Any `ImageProvider` works. Initials are not shown while an image is set, including when the image fails to load.
 
 ```dart
 SquircleAvatar(
   size: 56,
-  image: NetworkImage('https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150'),
+  image: const NetworkImage('https://example.com/avatar.jpg'),
   showBadge: true,
-  badgeColor: Colors.green,
-  badgeBorderColor: Colors.white,
   badgeSize: 14,
 )
 ```
 
-### 3. Gradient Avatar with Box Shadow
+### Gradient and shadow
 
 ```dart
 SquircleAvatar(
@@ -105,8 +68,6 @@ SquircleAvatar(
   initials: 'JD',
   gradient: const LinearGradient(
     colors: [Color(0xFF8B5CF6), Color(0xFFEC4899)],
-    begin: Alignment.topLeft,
-    end: Alignment.bottomRight,
   ),
   boxShadow: [
     BoxShadow(
@@ -118,67 +79,89 @@ SquircleAvatar(
 )
 ```
 
-### 4. Squircle Container Card
+### Counter badge
+
+```dart
+const SquircleAvatar(
+  size: 56,
+  initials: 'TEAM',
+  badge: SquircleBadge(
+    size: 22,
+    color: Color(0xFFDC2626),
+    child: Text('3', style: TextStyle(color: Colors.white, fontSize: 11)),
+  ),
+  badgeOffset: Offset(6, -6),
+)
+```
+
+### Border
+
+```dart
+const SquircleAvatar(
+  size: 72,
+  borderRadius: BorderRadius.all(Radius.circular(36)),
+  border: BorderSide(color: Color(0xFF8B5CF6), width: 3),
+  backgroundColor: Colors.white,
+  child: Icon(Icons.person, color: Color(0xFF8B5CF6)),
+)
+```
+
+Keep `borderRadius` at `size / 2` or less when you use a border. The default radius is `size * 0.7`, where the corner curves overlap and the outline shows small steps.
+
+### Container
 
 ```dart
 SquircleContainer(
   padding: const EdgeInsets.all(20),
   gradient: const LinearGradient(
     colors: [Color(0xFF8B5CF6), Color(0xFF6366F1)],
-    begin: Alignment.topLeft,
-    end: Alignment.bottomRight,
   ),
-  boxShadow: [
-    BoxShadow(
-      color: const Color(0xFF8B5CF6).withValues(alpha: 0.3),
-      blurRadius: 16,
-      offset: const Offset(0, 8),
-    ),
-  ],
   child: const Text(
-    'Premium Squircle Card',
+    'Squircle card',
     style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
   ),
 )
 ```
 
----
+## Properties
 
-## ⚙️ Properties Reference
-
-### `SquircleAvatar`
+### SquircleAvatar
 
 | Property | Type | Default | Description |
 |---|---|---|---|
-| `size` | `double` | `40.0` | Width and height of the avatar. |
-| `borderRadius` | `BorderRadius?` | `BorderRadius.circular(size * 0.7)` | Squircle corner curve radius. |
-| `image` | `ImageProvider?` | `null` | Avatar image to display. |
-| `initials` | `String?` | `null` | Fallback text/initials if no image is given. |
-| `textStyle` | `TextStyle?` | `null` | Style for the initials text. |
-| `backgroundColor` | `Color?` | `Theme primaryColor` | Background fill color. |
+| `size` | `double` | `40.0` | Width and height. |
+| `borderRadius` | `BorderRadius?` | `size * 0.7` | Corner radius. |
+| `child` | `Widget?` | `null` | Custom content, used before `image` and `initials`. |
+| `image` | `ImageProvider?` | `null` | Image, cropped to cover the avatar. |
+| `initials` | `String?` | `null` | Text shown in upper case when there is no child or image. |
+| `textStyle` | `TextStyle?` | white, bold | Style of the initials. |
+| `backgroundColor` | `Color?` | theme `primaryColor` | Fill color. Ignored when `gradient` or `image` is set. |
 | `gradient` | `Gradient?` | `null` | Background gradient. |
-| `border` | `BorderSide?` | `null` | Border around the avatar. |
-| `boxShadow` | `List<BoxShadow>?` | `null` | Shadows cast by the avatar. |
-| `showBadge` | `bool` | `false` | Whether to display the status badge. |
-| `badgeColor` | `Color` | `Color(0xFF4CAF50)` | Badge indicator background color. |
-| `badgeSize` | `double` | `12.0` | Diameter of the badge indicator. |
-| `badgeBorderColor`| `Color` | `Colors.white` | Border color around the badge. |
-| `badgeBorderWidth`| `double` | `2.0` | Border width around the badge. |
-| `badgeAlignment` | `Alignment` | `Alignment.topRight` | Position of the badge. |
-| `badgeOffset` | `Offset` | `Offset.zero` | Fine-tune offset for badge location. |
-| `onTap` | `VoidCallback?` | `null` | Tap event callback. |
-| `onLongPress` | `VoidCallback?` | `null` | Long press event callback. |
+| `border` | `BorderSide?` | `null` | Outline. |
+| `boxShadow` | `List<BoxShadow>?` | `null` | Shadows. |
+| `showBadge` | `bool` | `false` | Shows the default badge. |
+| `badge` | `Widget?` | `null` | Custom badge, shown even when `showBadge` is false. |
+| `badgeColor` | `Color` | `Color(0xFF4CAF50)` | Default badge color. |
+| `badgeSize` | `double` | `12.0` | Default badge diameter. |
+| `badgeBorderColor` | `Color` | `Colors.white` | Default badge outline color. |
+| `badgeBorderWidth` | `double` | `2.0` | Default badge outline width. |
+| `badgeAlignment` | `Alignment` | `Alignment.topRight` | Badge position. |
+| `badgeOffset` | `Offset` | `Offset.zero` | Moves the badge from that position. |
+| `onTap`, `onLongPress` | `VoidCallback?` | `null` | Gesture callbacks. |
 
----
+`SquircleBadge` and `SquircleContainer` are covered in the [API documentation](https://pub.dev/documentation/squircle_avatar/latest/).
 
-## 💖 Support & Contribute
+## Example and tests
 
-If you like this package, please consider giving it a 👍 **[Like on pub.dev](https://pub.dev/packages/squircle_avatar)** and a ⭐ **[Star on GitHub](https://github.com/qalvinahmad/squircle)**!
+```bash
+cd example && flutter run   # add a platform first: flutter create --platforms web .
+flutter test                # from the repository root
+```
 
-Contributions, bug reports, and feature requests are welcome at [GitHub Issues](https://github.com/qalvinahmad/squircle/issues).
+## Contributing
 
----
+Report bugs and ideas in [GitHub issues](https://github.com/qalvinahmad/squircle/issues).
 
-## 📄 License
+## License
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+MIT, see [LICENSE](LICENSE).

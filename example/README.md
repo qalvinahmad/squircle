@@ -1,4 +1,4 @@
-# Squircle Example
+# squircle_avatar example
 
 A demonstration application showing how to use `SquircleAvatar`, `SquircleBadge`, and `SquircleContainer` widgets in Flutter.
 
@@ -6,5 +6,6 @@ A demonstration application showing how to use `SquircleAvatar`, `SquircleBadge`
 
 ```bash
 cd example
-flutter run
+flutter create --platforms web .   # platform folders are not checked in
+flutter run -d chrome
 ```

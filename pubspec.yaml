@@ -1,5 +1,5 @@
 name: squircle_avatar
-description: A modern, customizable Squircle Avatar and shape widget for Flutter with status badges, gradients, and smooth superellipse curves.
+description: Squircle avatar, badge and container widgets for Flutter, with initials, images, gradients, borders and tap callbacks.
 version: 1.0.1
 homepage: https://github.com/qalvinahmad/squircle
 repository: https://github.com/qalvinahmad/squircle
@@ -10,6 +10,9 @@ topics:
   - ui
   - widgets
   - shape
+screenshots:
+  - description: The example app, showing avatars, badges and a container.
+    path: screenshots/example.png
 
 environment:
   sdk: '>=3.0.0 <4.0.0'

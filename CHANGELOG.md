@@ -1,3 +1,11 @@
+## Unreleased
+
+* Fixed an assertion failure when `SquircleAvatar` got both `backgroundColor` and `gradient`, or `SquircleContainer` got both `color` and `gradient`. The gradient is used.
+* `SquircleAvatar` now clips its `child` to the squircle.
+* Long initials stay on one line and scale down to fit, also with large system text.
+* Example: sizes, borders and custom badges. It needs Flutter 3.27 or later.
+* Rewrote the README and added screenshots of the example app.
+
 ## 1.0.1
 
 * Enhanced `README.md` with official pub.dev version, points, likes, platform badges, GitHub star links, and detailed usage examples.
